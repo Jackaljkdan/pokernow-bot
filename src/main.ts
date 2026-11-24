@@ -61,25 +61,41 @@ function startBotLoop() {
     function botLoop() {
         if (isMyTurn()) {
             console.log("bot turn");
-            
-            const state = getState();
-            console.log("state: ", state);
 
-            let action: Action | undefined;
+            let sanitizedAction: Action;
 
             try {
-                action = getAction(state, botId);
-                console.log(`bot action (${getBotName(botId)}):`, action);
+                const state = getState();
+                console.log("state: ", state);
+
+                let action: Action | undefined;
+
+                try {
+                    action = getAction(state, botId);
+                    console.log(`bot action (${getBotName(botId)}):`, action);
+                }
+                catch (err) {
+                    action = undefined;
+                    console.error("bot error:", err);
+                }
+
+                sanitizedAction = sanitizeAction(action, state);
+                console.log("sanitized bot action:", sanitizedAction);
             }
             catch (err) {
-                action = undefined;
-                console.error("bot error:", err);
+                // e.g. the page layout changed and the cards can't be parsed
+                console.error("can't read the game state, will check or fold:", err);
+                sanitizedAction = { type: "check_or_fold" };
             }
 
-            const sanitizedAction = sanitizeAction(action, state);
-            console.log("sanitized bot action:", sanitizedAction);
-
-            performAction(sanitizedAction, scheduleNextLoop);
+            try {
+                performAction(sanitizedAction, scheduleNextLoop);
+            }
+            catch (err) {
+                // e.g. a button is missing from the page: skip this attempt but keep the loop alive
+                console.error("can't perform action:", err);
+                scheduleNextLoop();
+            }
         }
         else {
             scheduleNextLoop();

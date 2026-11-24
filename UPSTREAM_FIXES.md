@@ -22,3 +22,12 @@ In `src/main.ts`, after the bot performs an action the next loop iteration is sc
   and the popup status flips back to "playing";
 * "start bot" pressed in the same window starts a second loop alongside the first one, so the
   bot can act twice per turn.
+
+## Bot loop dies silently on page reading errors
+
+Commit: "Keep bot loop alive on game state errors"
+
+In `src/main.ts` only `getAction` is inside a `try`. If `getState()` or `performAction()` throws
+(e.g. PokerNow changes its HTML and a card or button is not found), the exception escapes the
+`setTimeout` callback, no next iteration is scheduled and the bot stops playing, while the popup
+still reports "playing". Now the bot logs the error, checks or folds, and keeps looping.

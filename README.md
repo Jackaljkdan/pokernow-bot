@@ -44,6 +44,17 @@ You need to run this command every time you edit the code.
 You can find the build output in the `/dist` folder under the root of the project.
 
 
+# Tests
+
+Unit tests use [Vitest](https://vitest.dev/) and live next to the code they test, in `*.test.ts` files.
+They run in node, outside the browser, so only code that does not touch the page can be tested.
+
+To run them:
+```
+npm test
+```
+
+
 # Add extension to chrome
 
 Follow this video from 4:26 to 5:00

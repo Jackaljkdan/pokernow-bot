@@ -5,7 +5,9 @@ import { DefaultBotId, getBotName, isBotId } from "./bots";
 
 
 const timeoutMs = 500;
-let botLoopTimeout: NodeJS.Timer | undefined;
+let botLoopTimeout: ReturnType<typeof setTimeout> | undefined;
+let botRunning = false;
+let loopGeneration = 0;
 
 // sessionStorage is per tab and survives page refreshes,
 // so each tab can run a different bot
@@ -46,6 +48,16 @@ function startBotLoop() {
     console.log("starting bot: " + getBotName(botId));
     console.log("big blind: " + getBigBlindValue());
 
+    botRunning = true;
+    const generation = loopGeneration;
+
+    // a stop (or restart) bumps loopGeneration, so callbacks still pending
+    // from this loop, e.g. a raise in progress, don't keep it alive
+    function scheduleNextLoop() {
+        if (generation === loopGeneration)
+            botLoopTimeout = setTimeout(botLoop, timeoutMs);
+    }
+
     function botLoop() {
         if (isMyTurn()) {
             console.log("bot turn");
@@ -67,10 +79,10 @@ function startBotLoop() {
             const sanitizedAction = sanitizeAction(action, state);
             console.log("sanitized bot action:", sanitizedAction);
 
-            performAction(sanitizedAction, () => setTimeout(botLoop, timeoutMs));
+            performAction(sanitizedAction, scheduleNextLoop);
         }
         else {
-            botLoopTimeout = setTimeout(botLoop, timeoutMs);
+            scheduleNextLoop();
         }
 
         showHandIfPossible();
@@ -80,6 +92,8 @@ function startBotLoop() {
 }
 
 function stopBotLoop() {
+    botRunning = false;
+    loopGeneration++;
     clearTimeout(botLoopTimeout);
     botLoopTimeout = undefined;
 }
@@ -98,7 +112,7 @@ chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, callback) 
             break;
         case "get_bot_status":
             const response: BotStatusResponse = {
-                status: botLoopTimeout === undefined ? "off" : "playing",
+                status: botRunning ? "playing" : "off",
                 botId,
             };
             callback(response);

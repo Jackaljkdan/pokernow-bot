@@ -7,9 +7,25 @@ type Action = {
     raiseAmount?: RaiseAmount,
 };
 
-type ChromeMessage = "start_bot" | "kill_bot" | "get_bot_status";
+/**
+ * Identifies a bot implementation. To add a bot, add its id here,
+ * its display name in bots.ts and its getAction function in ai/ai.ts
+ */
+type BotId = "ifThenElse" | "statistic";
+
+type ChromeMessage =
+    | { type: "start_bot" }
+    | { type: "kill_bot" }
+    | { type: "get_bot_status" }
+    | { type: "set_bot", botId: BotId }
+;
 
 type BotStatus = "playing" | "off";
+
+type BotStatusResponse = {
+    status: BotStatus,
+    botId: BotId,
+};
 
 type CardValueCode = 14 | 13 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0;
 type CardValueName = "A" | "K" | "Q" | "J" | "10" | "9" | "8" | "7" | "6" | "5" | "4" | "3" | "2";

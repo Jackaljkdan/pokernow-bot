@@ -1,8 +1,14 @@
 import { PreflopPhase } from "../state";
 import { findBestGapStraight, getPairs, isOneCardFlushPossible, isOneCardStraightPossible, isOpenEndedStraightPresent } from "./aiUtils";
 import { ifThenElseAction } from "./ifThenElse/ifThenElseAi";
+import { statisticAction } from "./statisticBot/statisticBot";
 
-export function getAction(state: State): Action {
+const botActions: Record<BotId, (state: State) => Action> = {
+    ifThenElse: ifThenElseAction,
+    statistic: statisticAction,
+};
+
+export function getAction(state: State, botId: BotId): Action {
     if (state.phase.code > PreflopPhase.code) {
         console.log("stats", {
             flushDraw: isOneCardFlushPossible(state.handPlusBoard),
@@ -13,6 +19,6 @@ export function getAction(state: State): Action {
             boardPairs: getPairs(state.board),
         });
     }
-    
-    return ifThenElseAction(state);
+
+    return botActions[botId](state);
 }

@@ -58,7 +58,12 @@ I suggest you create a folder for you code under `src/ai` like I did for the if-
 
 In your code you need to implement a `getAction(state: State): Action` function.
 
-Then you need to edit `src/ai/ai.ts` to call your code instead.
+Then register it so it shows up in the bot dropdown of the extension popup:
+* add an id for it to the `BotId` type in `src/types.d.ts`
+* add its id and display name to `Bots` in `src/bots.ts`
+* map its id to your function in `botActions` in `src/ai/ai.ts`
+
+The bot selected in the popup is remembered per browser tab, so different tabs can run different bots.
 
 In `src/ai/aiUtils.ts` you can find functions for common logic such as:
 * what pairs are there in this list of cards?

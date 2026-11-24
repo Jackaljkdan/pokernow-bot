@@ -1,17 +1,49 @@
 import { getAction } from "./ai/ai";
 import { getBigBlindValue, getState, isMyTurn, showHandIfPossible } from "./ui";
 import { performAction, sanitizeAction } from "./action";
+import { DefaultBotId, getBotName, isBotId } from "./bots";
 
 
 const timeoutMs = 500;
 let botLoopTimeout: NodeJS.Timer | undefined;
 
+// sessionStorage is per tab and survives page refreshes,
+// so each tab can run a different bot
+const botIdStorageKey = "pokernowBot.botId";
+let botId: BotId = loadBotId();
+
 console.log(`"pokerbot v${chrome.runtime.getManifest().version}"`);
+console.log("selected bot: " + getBotName(botId));
+
+function loadBotId(): BotId {
+    try {
+        const stored = sessionStorage.getItem(botIdStorageKey);
+        if (isBotId(stored))
+            return stored;
+    }
+    catch (err) {
+        console.warn("can't read selected bot from session storage", err);
+    }
+
+    return DefaultBotId;
+}
+
+function setBotId(newBotId: BotId) {
+    botId = newBotId;
+    console.log("selected bot: " + getBotName(botId));
+
+    try {
+        sessionStorage.setItem(botIdStorageKey, botId);
+    }
+    catch (err) {
+        console.warn("can't save selected bot to session storage", err);
+    }
+}
 
 function startBotLoop() {
     stopBotLoop();
 
-    console.log("starting bot");
+    console.log("starting bot: " + getBotName(botId));
     console.log("big blind: " + getBigBlindValue());
 
     function botLoop() {
@@ -24,8 +56,8 @@ function startBotLoop() {
             let action: Action | undefined;
 
             try {
-                action = getAction(state);
-                console.log("bot action:", action);
+                action = getAction(state, botId);
+                console.log(`bot action (${getBotName(botId)}):`, action);
             }
             catch (err) {
                 action = undefined;
@@ -53,19 +85,23 @@ function stopBotLoop() {
 }
 
 chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, callback) => {
-    switch (message) {
+    switch (message.type) {
         case "start_bot":
             startBotLoop();
             break;
         case "kill_bot":
             stopBotLoop();
             break;
+        case "set_bot":
+            if (isBotId(message.botId))
+                setBotId(message.botId);
+            break;
         case "get_bot_status":
-            let status: BotStatus = botLoopTimeout === undefined
-                ? "off"
-                : "playing"
-            ;
-            callback(status);
+            const response: BotStatusResponse = {
+                status: botLoopTimeout === undefined ? "off" : "playing",
+                botId,
+            };
+            callback(response);
             break;
     }
 });

@@ -101,6 +101,19 @@ export function getPrevPhasePot() {
     return parseInt(prevPotText ?? "0");
 }
 
+/**
+ * Counts the opponents still in the hand. A seat counts when it has dealt cards
+ * (face down for opponents) and is not marked as folded: this skips empty seats,
+ * folded players (class "fold") and players waiting for the next hand (no cards).
+ */
+export function getOpponentsInHand() {
+    const opponentSeats = document.querySelectorAll(".seats .table-player:not(.you-player):not(.fold)");
+
+    return [...opponentSeats]
+        .filter(seat => seat.querySelectorAll(".table-player-cards .card-container").length > 0)
+        .length;
+}
+
 export function getState(): State {
     const hand = getHandCards();
     const board = getBoardCards();
@@ -116,6 +129,7 @@ export function getState(): State {
         pot: getTotalPot(),
         prevPhasePot: getPrevPhasePot(),
         toCall: getToCallValue(),
+        opponents: getOpponentsInHand(),
     };
 }
 

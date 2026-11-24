@@ -149,4 +149,8 @@ type State = {
      * The amount of chips you need to call. Zero if you go first or if the opponent checked.
      */
     toCall: number,
+    /**
+     * How many opponents are still in the hand: dealt in and not folded (all-in players count).
+     */
+    opponents: number,
 };

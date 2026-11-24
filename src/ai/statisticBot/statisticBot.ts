@@ -1,5 +1,5 @@
 import { cardToIndex, indexToString } from "./cardIndex";
-import { estimateEquity } from "./equity";
+import { estimateEquity, MaxOpponents } from "./equity";
 import { StatisticBotConfig } from "./statisticBotConfig";
 
 /**
@@ -12,8 +12,10 @@ export function statisticAction(state: State): Action {
     const hand = state.hand.map(cardToIndex);
     const board = state.board.map(cardToIndex);
 
-    // TODO: read the number of opponents still in the hand from the page
-    const opponents = 1;
+    // on our turn there is always at least one opponent, outside 1..9 the page reading went wrong
+    const opponents = Math.min(Math.max(state.opponents, 1), MaxOpponents);
+    if (opponents !== state.opponents)
+        console.warn(`StatisticBot: read ${state.opponents} opponents from the page, using ${opponents}`);
 
     const startMs = performance.now();
     const result = estimateEquity(hand, board, opponents, StatisticBotConfig.equitySamples);

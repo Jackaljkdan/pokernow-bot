@@ -1,6 +1,6 @@
 # Overview
 
-This is poker bot implemented for https://www.pokernow.club/ as a chrome extension.
+This is poker bot implemented for https://www.pokernow.com/ as a chrome extension.
 
 If you are reading on GitHub you are already seeing the formatted pretty version of this readme.
 If you are working on Visual Studio Code you can press CTRL+SHIFT+V to get the same visualization.
@@ -76,10 +76,10 @@ Typically you will call `document.querySelector(...)` with a css selector to get
 
 If you want to edit the popup that opens when you click the extension icon look into `src/pages`.
 
-Note that the extension only runs when you're on `https://www.pokernow.club`.
+Note that the extension only runs when you're on `https://www.pokernow.com`.
 If you need to run it somewhere else you need to edit `public/manifest.json` and change the following line to fit your use case:
 ```
-"matches": ["https://www.pokernow.club/*"],
+"matches": ["https://www.pokernow.com/*"],
 ```
 
 To enable the extension everywhere simply use:

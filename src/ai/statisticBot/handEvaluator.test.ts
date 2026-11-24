@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cardsFromString, cardToIndex, DeckSize, indexToString } from "./cardIndex";
 import { evaluateHand, getHandCategory, HandCategory } from "./handEvaluator";
+import { RandomSource, seededRandom } from "./random";
 
 function score(cards: string) {
     return evaluateHand(cardsFromString(cards));
@@ -170,21 +171,9 @@ function* combinations<T>(items: T[], size: number, start = 0, prefix: T[] = [])
         yield* combinations(items, size, i + 1, [...prefix, items[i]]);
 }
 
-function drawDistinct(count: number, random: () => number) {
+function drawDistinct(count: number, random: RandomSource) {
     const cards = new Set<number>();
     while (cards.size < count)
         cards.add(Math.floor(random() * DeckSize));
     return [...cards];
-}
-
-/**
- * Small deterministic random generator (mulberry32), so failures are reproducible
- */
-function seededRandom(seed: number) {
-    return () => {
-        seed = (seed + 0x6D2B79F5) | 0;
-        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
 }

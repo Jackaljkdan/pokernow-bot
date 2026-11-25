@@ -13,7 +13,17 @@ export function flushAction(state: State): Action {
     }
 
     const availableFlushValues = getAvailableFlushValues(mostSuitCards);
-    const myFlushCard = getFirstOfSuit(state.hand, mostSuitCards[0].suit)!;
+    const myFlushCard = getFirstOfSuit(state.hand, mostSuitCards[0].suit);
+
+    // the whole flush is on the board: we are playing the board,
+    // any opponent with a card of the suit above the board's lowest beats us
+    if (myFlushCard === null) {
+        console.log("flush state: playing the board flush", {
+            mostSuitCards,
+        });
+
+        return weakHandAction(state);
+    }
 
     const index = availableFlushValues.indexOf(myFlushCard.value.code);
 

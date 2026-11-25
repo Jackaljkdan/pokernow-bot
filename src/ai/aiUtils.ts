@@ -242,7 +242,7 @@ function simpleFindFirstStraightOnSortedCards(sorted: Card[], startIndex = 0) {
     if (sorted.length < 5)
         return null;
 
-    for (let i = startIndex; i < sorted.length - 5; i++) {
+    for (let i = startIndex; i <= sorted.length - 5; i++) {
         const consecutives = findFirstConsecutives(sorted, i);
 
         if (consecutives !== null && consecutives.count >= 5)

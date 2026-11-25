@@ -3,7 +3,7 @@ import { findBestGapStraight, getPairs, isOneCardFlushPossible, isOneCardStraigh
 import { ifThenElseAction } from "./ifThenElse/ifThenElseAi";
 import { statisticAction } from "./statisticBot/statisticBot";
 
-const botActions: Record<BotId, (state: State) => Action> = {
+export const botActions: Record<BotId, (state: State) => Action> = {
     ifThenElse: ifThenElseAction,
     statistic: statisticAction,
 };

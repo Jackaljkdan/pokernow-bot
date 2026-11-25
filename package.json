@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "webpack",
-    "test": "vitest run"
+    "test": "vitest run",
+    "simulate": "tsx src/simulator/simulate.ts"
   },
   "author": "",
   "license": "ISC",
@@ -15,6 +16,7 @@
     "copy-webpack-plugin": "^11.0.0",
     "html-webpack-plugin": "^5.5.0",
     "ts-loader": "^9.4.2",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.1",
     "webpack": "^5.75.0",

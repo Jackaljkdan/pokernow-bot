@@ -1,0 +1,45 @@
+/**
+ * Settings of the offline simulator (src/simulator/simulate.ts, run it with `npm run simulate`).
+ */
+export const SimulatorConfig = {
+    /**
+     * Who sits at the table, one entry per seat (2 to 10 seats).
+     * Extension bots: "ifThenElse", "statistic". Simulator only: "alwaysCall", "checkFold", "random".
+     * The same bot can take several seats, its results are then averaged.
+     */
+    seats: ["statistic", "ifThenElse"],
+
+    /**
+     * How many different deals to play. With duplicate on, each deal is played once per seat.
+     */
+    deals: 2000,
+
+    /**
+     * Replay every deal with the bots rotated through the seats, so each bot plays each set of
+     * cards. This cancels most of the card luck, so far fewer hands are needed for a clear result.
+     */
+    duplicate: true,
+
+    smallBlind: 10,
+    bigBlind: 20,
+
+    /**
+     * Every hand starts with this stack, PokerNow's default table has 2000 chips (100 big blinds)
+     */
+    startingStack: 2000,
+
+    /**
+     * Same seed, same results: change it to get a different sequence of deals and random choices
+     */
+    seed: 1,
+
+    /**
+     * StatisticBot equity samples in the simulator, lower than in the extension to run faster
+     */
+    statisticBotEquitySamples: 1000,
+
+    /**
+     * How many hands to print in full, to check that the play makes sense
+     */
+    printHands: 2,
+};

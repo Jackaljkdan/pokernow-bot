@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardsFromString, cardToIndex, DeckSize, indexToString } from "./cardIndex";
+import { cardsFromString, cardToIndex, DeckSize, indexToCard, indexToString } from "./cardIndex";
 import { evaluateHand, getHandCategory, HandCategory } from "./handEvaluator";
 import { RandomSource, seededRandom } from "./random";
 
@@ -22,6 +22,14 @@ describe("cardIndex", () => {
         const tenOfHearts: Card = { value: { name: "10", code: 10 }, suit: "h" };
         expect(indexToString(cardToIndex(aceOfSpades))).toBe("As");
         expect(indexToString(cardToIndex(tenOfHearts))).toBe("Th");
+    });
+
+    it("converts every card to the State format and back", () => {
+        for (let card = 0; card < DeckSize; card++)
+            expect(cardToIndex(indexToCard(card))).toBe(card);
+
+        expect(indexToCard(cardsFromString("Th")[0])).toEqual({ value: { name: "10", code: 10 }, suit: "h" });
+        expect(indexToCard(cardsFromString("Ac")[0])).toEqual({ value: { name: "A", code: 14 }, suit: "c" });
     });
 
     it("rejects invalid cards", () => {

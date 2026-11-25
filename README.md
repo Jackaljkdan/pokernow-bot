@@ -55,6 +55,23 @@ npm test
 ```
 
 
+# Simulator
+
+The simulator plays bots against each other outside the browser, thousands of hands in seconds,
+and prints each bot's win rate in big blinds per 100 hands (bb/100) with a 95% confidence range.
+Use it to check whether a change to a bot actually makes it stronger.
+
+```
+npm run simulate
+```
+
+All settings are in `src/simulator/simulatorConfig.ts`: who sits at the table, how many deals, blinds, seed...
+Besides the extension bots, there are simple yardstick bots (`alwaysCall`, `checkFold`, `random`).
+
+Every hand starts from the same stacks, and in duplicate mode (on by default) each deal is replayed
+with the bots rotated through the seats, so every bot plays every set of cards and the luck mostly cancels out.
+
+
 # Add extension to chrome
 
 Follow this video from 4:26 to 5:00

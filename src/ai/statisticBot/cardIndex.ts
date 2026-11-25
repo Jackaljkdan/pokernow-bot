@@ -30,6 +30,20 @@ export function cardToIndex(card: Card): CardIndex {
 }
 
 /**
+ * Back to the format of State cards, the inverse of cardToIndex
+ */
+export function indexToCard(card: CardIndex): Card {
+    const code = (cardRank(card) + 2) as CardValueCode;
+    const rankChar = RankChars[cardRank(card)];
+    const name = (rankChar === "T" ? "10" : rankChar) as CardValueName;
+
+    return {
+        value: { name, code },
+        suit: SuitOrder[cardSuit(card)],
+    };
+}
+
+/**
  * Human readable form like "As" or "Td", useful for logs and tests
  */
 export function indexToString(card: CardIndex) {

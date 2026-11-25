@@ -21,7 +21,7 @@ export const StatisticBotConfig = {
      * In the simulator 1 beat 0.6 heads-up (+42 +- 22 bb/100), 0 lost badly (-251 bb/100);
      * against a bot that bluffs a lot, like ifThenElse, lower values win a bit more.
      */
-    fearOfBigBets: 1.0,
+    fearOfBigBets: 0.9,
 
     /**
      * Extra equity required on top of the pot odds to call. Negative calls more loosely.

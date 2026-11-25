@@ -16,6 +16,10 @@ To use the poker bot:
 
 * if you want to run many bots, you will need to use something [like this](https://chrome.google.com/webstore/detail/sessionbox-multi-login-to/megbklhjamjbcafknkgmokldgolkdfig)
 
+* to play at the same table as the bot without seeing its hand, tick "hide bot cards" in the popup:
+  its hole cards and hand rank are covered on screen, but the bot still reads them.
+  The browser console still logs the state with the cards, so keep the bot tab's devtools closed
+
 If you want to edit the code to make your own bot, see the detailed instructions at the end of this readme.
 TL;DR implement the `getAction` function in `src/ai/ai.ts`.
 

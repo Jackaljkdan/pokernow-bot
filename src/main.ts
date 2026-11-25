@@ -2,6 +2,7 @@ import { getAction } from "./ai/ai";
 import { getBigBlindValue, getState, isMyTurn, showHandIfPossible } from "./ui";
 import { performAction, sanitizeAction } from "./action";
 import { DefaultBotId, getBotName, isBotId } from "./bots";
+import { areCardsHidden, restoreCardsHidden, setCardsHidden } from "./hideCards";
 
 
 const timeoutMs = 500;
@@ -13,6 +14,7 @@ let loopGeneration = 0;
 // so each tab can run a different bot
 const botIdStorageKey = "pokernowBot.botId";
 let botId: BotId = loadBotId();
+restoreCardsHidden();
 
 console.log(`"pokerbot v${chrome.runtime.getManifest().version}"`);
 console.log("selected bot: " + getBotName(botId));
@@ -126,10 +128,14 @@ chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, callback) 
             if (isBotId(message.botId))
                 setBotId(message.botId);
             break;
+        case "set_hide_cards":
+            setCardsHidden(message.hide);
+            break;
         case "get_bot_status":
             const response: BotStatusResponse = {
                 status: botRunning ? "playing" : "off",
                 botId,
+                hideCards: areCardsHidden(),
             };
             callback(response);
             break;

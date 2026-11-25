@@ -1,12 +1,12 @@
 import { cardToIndex, indexToString } from "./cardIndex";
+import { decide } from "./decision";
 import { estimateEquity, MaxOpponents } from "./equity";
 import { StatisticBotConfig } from "./statisticBotConfig";
 
 /**
- * StatisticBot: decides by estimating the chance of winning the hand
- * and comparing it with the price of calling.
- *
- * Work in progress: for now it only logs its equity, then checks, or folds when checking is not possible.
+ * StatisticBot: estimates its chance of winning against the opponents still in the hand
+ * (Monte Carlo equity), then bets, calls or folds comparing it with the pot odds.
+ * The playing style is tuned in statisticBotConfig.ts.
  */
 export function statisticAction(state: State): Action {
     const hand = state.hand.map(cardToIndex);
@@ -21,16 +21,23 @@ export function statisticAction(state: State): Action {
     const result = estimateEquity(hand, board, opponents, StatisticBotConfig.equitySamples);
     const elapsedMs = performance.now() - startMs;
 
-    console.log("StatisticBot equity", {
+    const decision = decide({
+        equity: result.equity,
+        toCall: state.toCall,
+        pot: state.pot,
+        opponents,
+    });
+
+    console.log("StatisticBot " + decision.reason, {
         hand: hand.map(indexToString).join(" "),
         board: board.map(indexToString).join(" "),
         opponents,
         equity: (result.equity * 100).toFixed(1) + "%",
-        win: (result.win * 100).toFixed(1) + "%",
-        tie: (result.tie * 100).toFixed(1) + "%",
-        samples: result.samples,
+        toCall: state.toCall,
+        pot: state.pot,
+        stack: state.stack,
         ms: Math.round(elapsedMs),
     });
 
-    return { type: "check_or_fold" };
+    return decision.action;
 }

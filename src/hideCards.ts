@@ -9,12 +9,22 @@ const styleElementId = "pokernow-bot-hide-cards";
 // per tab and survives page refreshes, like the selected bot
 const storageKey = "pokernowBot.hideCards";
 
+// pokernow draws each card as .card-container > .card-flipper > (.front, .card):
+// .front is the back of the card (what opponents' cards show) and .card the face,
+// and the container's "flipped" class turns the flipper to show the face.
+// Undoing that turn and hiding the face leaves the back showing.
 const hideCardsCss = `
-.you-player .card > * {
-    visibility: hidden !important;
+.you-player .card-flipper {
+    transform: none !important;
+    transition: none !important;
 }
-.you-player .card {
-    background: #555 !important;
+.you-player .card-flipper .front {
+    transform: none !important;
+    visibility: visible !important;
+}
+.you-player .card-flipper .card,
+.you-player .card-flipper .card * {
+    visibility: hidden !important;
 }
 .player-hand-message {
     visibility: hidden !important;

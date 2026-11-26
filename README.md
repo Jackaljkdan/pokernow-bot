@@ -20,6 +20,9 @@ To use the poker bot:
   its hole cards and hand rank are covered on screen, but the bot still reads them.
   The browser console still logs the state with the cards, so keep the bot tab's devtools closed
 
+* the "show hand chance" slider in the popup sets how often the bot shows its hand when PokerNow
+  offers to (5% by default). Showing every time lets other players learn how the bot plays
+
 If you want to edit the code to make your own bot, see the detailed instructions at the end of this readme.
 TL;DR implement the `getAction` function in `src/ai/ai.ts`.
 

@@ -24,10 +24,18 @@ for (const bot of Bots) {
 }
 
 const hideCardsCheckbox = document.getElementById("hide-cards") as HTMLInputElement;
+const showHandSlider = document.getElementById("show-hand-percent") as HTMLInputElement;
+const showHandValue = document.getElementById("show-hand-percent-value")!;
 
 // the controls show the tab's settings, but only until the user touches them
 let botSelectInitialized = false;
 let hideCardsInitialized = false;
+let showHandInitialized = false;
+
+function showHandSliderValue(percent: number) {
+    showHandSlider.value = String(percent);
+    showHandValue.textContent = `${percent}%`;
+}
 
 botSelect.addEventListener("change", () => {
     if (isBotId(botSelect.value))
@@ -37,6 +45,17 @@ botSelect.addEventListener("change", () => {
 hideCardsCheckbox.addEventListener("change", () => {
     hideCardsInitialized = true;
     sendMessage({ type: "set_hide_cards", hide: hideCardsCheckbox.checked });
+});
+
+// the label follows the drag, the tab gets the value on release
+showHandSlider.addEventListener("input", () => {
+    showHandInitialized = true;
+    showHandValue.textContent = `${showHandSlider.value}%`;
+});
+
+showHandSlider.addEventListener("change", () => {
+    showHandInitialized = true;
+    sendMessage({ type: "set_show_hand_percent", percent: Number(showHandSlider.value) });
 });
 
 document.getElementById("start-bot")?.addEventListener("click", () => {
@@ -55,12 +74,14 @@ function uiLoop() {
             statusElement.textContent = "not connected (refresh the pokernow page)";
             botSelect.disabled = true;
             hideCardsCheckbox.disabled = true;
+            showHandSlider.disabled = true;
             return;
         }
 
         statusElement.textContent = response.status;
         botSelect.disabled = false;
         hideCardsCheckbox.disabled = false;
+        showHandSlider.disabled = false;
 
         if (!botSelectInitialized) {
             botSelect.value = response.botId;
@@ -70,6 +91,11 @@ function uiLoop() {
         if (!hideCardsInitialized) {
             hideCardsCheckbox.checked = response.hideCards;
             hideCardsInitialized = true;
+        }
+
+        if (!showHandInitialized) {
+            showHandSliderValue(response.showHandPercent);
+            showHandInitialized = true;
         }
     });
 }

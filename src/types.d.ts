@@ -19,6 +19,7 @@ type ChromeMessage =
     | { type: "get_bot_status" }
     | { type: "set_bot", botId: BotId }
     | { type: "set_hide_cards", hide: boolean }
+    | { type: "set_show_hand_percent", percent: number }
 ;
 
 type BotStatus = "playing" | "off";
@@ -27,6 +28,10 @@ type BotStatusResponse = {
     status: BotStatus,
     botId: BotId,
     hideCards: boolean,
+    /**
+     * Chance, 0-100, that the bot shows its hand when PokerNow offers to
+     */
+    showHandPercent: number,
 };
 
 type CardValueCode = 14 | 13 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0;

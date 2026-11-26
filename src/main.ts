@@ -1,8 +1,9 @@
 import { getAction } from "./ai/ai";
-import { getBigBlindValue, getState, isMyTurn, showHandIfPossible } from "./ui";
+import { getBigBlindValue, getShowHandButton, getState, isMyTurn } from "./ui";
 import { performAction, sanitizeAction } from "./action";
 import { DefaultBotId, getBotName, isBotId } from "./bots";
 import { areCardsHidden, restoreCardsHidden, setCardsHidden } from "./hideCards";
+import { clampShowHandPercent, loadShowHandPercent, saveShowHandPercent, ShowHandDecider } from "./showHand";
 
 
 const timeoutMs = 500;
@@ -15,6 +16,8 @@ let loopGeneration = 0;
 const botIdStorageKey = "pokernowBot.botId";
 let botId: BotId = loadBotId();
 restoreCardsHidden();
+let showHandPercent = loadShowHandPercent();
+const showHandDecider = new ShowHandDecider();
 
 console.log(`"pokerbot v${chrome.runtime.getManifest().version}"`);
 console.log("selected bot: " + getBotName(botId));
@@ -103,10 +106,16 @@ function startBotLoop() {
             scheduleNextLoop();
         }
 
-        showHandIfPossible();
+        showHandIfChosen();
     }
 
     botLoop();
+}
+
+function showHandIfChosen() {
+    const button = getShowHandButton();
+    if (showHandDecider.shouldClick(button !== null, showHandPercent))
+        button?.click();
 }
 
 function stopBotLoop() {
@@ -131,11 +140,16 @@ chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, callback) 
         case "set_hide_cards":
             setCardsHidden(message.hide);
             break;
+        case "set_show_hand_percent":
+            showHandPercent = clampShowHandPercent(message.percent);
+            saveShowHandPercent(showHandPercent);
+            break;
         case "get_bot_status":
             const response: BotStatusResponse = {
                 status: botRunning ? "playing" : "off",
                 botId,
                 hideCards: areCardsHidden(),
+                showHandPercent,
             };
             callback(response);
             break;

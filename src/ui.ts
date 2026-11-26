@@ -210,6 +210,6 @@ export function allInRaise(callback: () => void) {
     });
 }
 
-export function showHandIfPossible() {
-    document.querySelector<HTMLButtonElement>('button.show-your-hand')?.click();
+export function getShowHandButton() {
+    return document.querySelector<HTMLButtonElement>('button.show-your-hand');
 }

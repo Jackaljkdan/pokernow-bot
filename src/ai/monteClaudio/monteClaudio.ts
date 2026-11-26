@@ -1,24 +1,24 @@
 import { cardToIndex, indexToString } from "./cardIndex";
 import { decide } from "./decision";
 import { estimateEquity, MaxOpponents } from "./equity";
-import { StatisticBotConfig } from "./statisticBotConfig";
+import { MonteClaudioConfig } from "./monteClaudioConfig";
 
 /**
- * StatisticBot: estimates its chance of winning against the opponents still in the hand
+ * MonteClaudio: estimates its chance of winning against the opponents still in the hand
  * (Monte Carlo equity), then bets, calls or folds comparing it with the pot odds.
- * The playing style is tuned in statisticBotConfig.ts.
+ * The playing style is tuned in monteClaudioConfig.ts.
  */
-export function statisticAction(state: State): Action {
+export function monteClaudioAction(state: State): Action {
     const hand = state.hand.map(cardToIndex);
     const board = state.board.map(cardToIndex);
 
     // on our turn there is always at least one opponent, outside 1..9 the page reading went wrong
     const opponents = Math.min(Math.max(state.opponents, 1), MaxOpponents);
     if (opponents !== state.opponents)
-        console.warn(`StatisticBot: read ${state.opponents} opponents from the page, using ${opponents}`);
+        console.warn(`MonteClaudio: read ${state.opponents} opponents from the page, using ${opponents}`);
 
     const startMs = performance.now();
-    const result = estimateEquity(hand, board, opponents, StatisticBotConfig.equitySamples);
+    const result = estimateEquity(hand, board, opponents, MonteClaudioConfig.equitySamples);
     const elapsedMs = performance.now() - startMs;
 
     const decision = decide({
@@ -28,7 +28,7 @@ export function statisticAction(state: State): Action {
         opponents,
     });
 
-    console.log("StatisticBot " + decision.reason, {
+    console.log("MonteClaudio " + decision.reason, {
         hand: hand.map(indexToString).join(" "),
         board: board.map(indexToString).join(" "),
         opponents,

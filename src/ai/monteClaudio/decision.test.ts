@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { decide, DecisionInput } from "./decision";
-import { StatisticBotConfig, StatisticBotSettings } from "./statisticBotConfig";
+import { MonteClaudioConfig, MonteClaudioSettings } from "./monteClaudioConfig";
 
 // fixed values, so tuning the config does not break the expectations below.
 // No threshold noise, so the bars are exact: heads-up bet bar 60%, raise bar 67.5%
-const settings: StatisticBotSettings = {
-    ...StatisticBotConfig,
+const settings: MonteClaudioSettings = {
+    ...MonteClaudioConfig,
     fearOfBigBets: 0.6,
     callMargin: 0.02,
     betThreshold: 0.2,

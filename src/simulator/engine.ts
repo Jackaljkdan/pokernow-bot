@@ -1,6 +1,6 @@
 import { sanitizeAction } from "../action";
-import { CardIndex, cardRank, indexToCard, indexToString } from "../ai/statisticBot/cardIndex";
-import { evaluateHand, getHandCategory, HandCategory } from "../ai/statisticBot/handEvaluator";
+import { CardIndex, cardRank, indexToCard, indexToString } from "../ai/monteClaudio/cardIndex";
+import { evaluateHand, getHandCategory, HandCategory } from "../ai/monteClaudio/handEvaluator";
 import { FlushRank, FourOfKindRank, FullHouseRank, HighCardRank, PairRank, RoyalFlushRank, StraightFlushRank, StraightRank, ThreeOfKindRank, TwoPairRank } from "../rank";
 import { getPhaseFromBoardLength } from "../state";
 

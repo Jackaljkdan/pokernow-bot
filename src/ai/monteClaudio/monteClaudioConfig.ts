@@ -1,11 +1,11 @@
 /**
- * Tunable parameters of StatisticBot.
+ * Tunable parameters of MonteClaudio.
  * Rebuild the extension after changing them, and check changes with the simulator (npm run simulate).
  *
  * "Equity" is the expected share of the pot against opponents holding random cards (0 to 1).
  * The "fair share" is 1 / players in the hand: what a random hand would get.
  */
-export const StatisticBotConfig = {
+export const MonteClaudioConfig = {
     /**
      * How many random deals the equity estimate plays out on each decision.
      * More is more precise but slower: the error is about 0.5% at 10000,
@@ -68,4 +68,4 @@ export const StatisticBotConfig = {
     thresholdNoise: 0.03,
 };
 
-export type StatisticBotSettings = typeof StatisticBotConfig;
+export type MonteClaudioSettings = typeof MonteClaudioConfig;

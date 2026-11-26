@@ -1,7 +1,7 @@
 import { botActions } from "../ai/ai";
-import { CardIndex, DeckSize } from "../ai/statisticBot/cardIndex";
-import { seededRandom } from "../ai/statisticBot/random";
-import { StatisticBotConfig } from "../ai/statisticBot/statisticBotConfig";
+import { CardIndex, DeckSize } from "../ai/monteClaudio/cardIndex";
+import { seededRandom } from "../ai/monteClaudio/random";
+import { MonteClaudioConfig } from "../ai/monteClaudio/monteClaudioConfig";
 import { alwaysCallAction, checkFoldAction, randomAction } from "./baselineBots";
 import { BotFunction, playHand, SeatSetup } from "./engine";
 import { SimulatorConfig } from "./simulatorConfig";
@@ -52,14 +52,14 @@ export function runSimulation(config: SimulationConfig): SimulationResult {
     const sampleHands: string[][] = [];
 
     const originalRandom = Math.random;
-    const originalSamples = StatisticBotConfig.equitySamples;
+    const originalSamples = MonteClaudioConfig.equitySamples;
     const startMs = performance.now();
     let hands = 0;
 
     try {
         // makes every random choice reproducible, the bots' included
         Math.random = seededRandom(config.seed);
-        StatisticBotConfig.equitySamples = config.statisticBotEquitySamples;
+        MonteClaudioConfig.equitySamples = config.monteClaudioEquitySamples;
 
         for (let deal = 0; deal < config.deals; deal++) {
             const deck = shuffledDeck();
@@ -97,7 +97,7 @@ export function runSimulation(config: SimulationConfig): SimulationResult {
     }
     finally {
         Math.random = originalRandom;
-        StatisticBotConfig.equitySamples = originalSamples;
+        MonteClaudioConfig.equitySamples = originalSamples;
     }
 
     const bots = botNames.map(name => {

@@ -11,7 +11,7 @@ type Action = {
  * Identifies a bot implementation. To add a bot, add its id here,
  * its display name in bots.ts and its getAction function in ai/ai.ts
  */
-type BotId = "ifThenElse" | "statistic";
+type BotId = "ifThenElse" | "monteClaudio";
 
 type ChromeMessage =
     | { type: "start_bot" }

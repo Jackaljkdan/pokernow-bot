@@ -4,10 +4,10 @@
 export const SimulatorConfig = {
     /**
      * Who sits at the table, one entry per seat (2 to 10 seats).
-     * Extension bots: "ifThenElse", "statistic". Simulator only: "alwaysCall", "checkFold", "random".
+     * Extension bots: "ifThenElse", "monteClaudio". Simulator only: "alwaysCall", "checkFold", "random".
      * The same bot can take several seats, its results are then averaged.
      */
-    seats: ["statistic", "ifThenElse"],
+    seats: ["monteClaudio", "ifThenElse"],
 
     /**
      * How many different deals to play. With duplicate on, each deal is played once per seat.
@@ -34,9 +34,9 @@ export const SimulatorConfig = {
     seed: 1,
 
     /**
-     * StatisticBot equity samples in the simulator, lower than in the extension to run faster
+     * MonteClaudio equity samples in the simulator, lower than in the extension to run faster
      */
-    statisticBotEquitySamples: 1000,
+    monteClaudioEquitySamples: 1000,
 
     /**
      * How many hands to print in full, to check that the play makes sense

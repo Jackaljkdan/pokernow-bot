@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getPhaseFromBoardLength } from "../../state";
 import { getHandRank } from "../../simulator/engine";
 import { findBestStraight } from "../aiUtils";
-import { cardsFromString, indexToCard } from "../statisticBot/cardIndex";
+import { cardsFromString, indexToCard } from "../monteClaudio/cardIndex";
 import { ifThenElseAction } from "./ifThenElseAi";
 
 /**

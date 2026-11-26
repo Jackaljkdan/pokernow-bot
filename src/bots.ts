@@ -6,7 +6,7 @@
  */
 export const Bots: { id: BotId, name: string }[] = [
     { id: "ifThenElse", name: "IfThenElse" },
-    { id: "statistic", name: "StatisticBot" },
+    { id: "monteClaudio", name: "MonteClaudio" },
 ];
 
 export const DefaultBotId: BotId = "ifThenElse";

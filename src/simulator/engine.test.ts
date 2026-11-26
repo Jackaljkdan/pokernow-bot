@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { CardIndex, cardsFromString, DeckSize } from "../ai/statisticBot/cardIndex";
-import { seededRandom } from "../ai/statisticBot/random";
+import { CardIndex, cardsFromString, DeckSize } from "../ai/monteClaudio/cardIndex";
+import { seededRandom } from "../ai/monteClaudio/random";
 import { FlopPhase, PreflopPhase } from "../state";
 import { PairRank, RoyalFlushRank, StraightFlushRank } from "../rank";
 import { randomAction } from "./baselineBots";
@@ -186,7 +186,7 @@ describe("runSimulation", () => {
         bigBlind: 20,
         startingStack: 2000,
         seed: 1,
-        statisticBotEquitySamples: 200,
+        monteClaudioEquitySamples: 200,
         printHands: 1,
     };
 

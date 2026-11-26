@@ -1,11 +1,11 @@
 import { PreflopPhase } from "../state";
 import { findBestGapStraight, getPairs, isOneCardFlushPossible, isOneCardStraightPossible, isOpenEndedStraightPresent } from "./aiUtils";
 import { ifThenElseAction } from "./ifThenElse/ifThenElseAi";
-import { statisticAction } from "./statisticBot/statisticBot";
+import { monteClaudioAction } from "./monteClaudio/monteClaudio";
 
 export const botActions: Record<BotId, (state: State) => Action> = {
     ifThenElse: ifThenElseAction,
-    statistic: statisticAction,
+    monteClaudio: monteClaudioAction,
 };
 
 export function getAction(state: State, botId: BotId): Action {

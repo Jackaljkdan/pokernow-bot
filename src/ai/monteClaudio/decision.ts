@@ -1,5 +1,5 @@
 import { RandomSource } from "./random";
-import { StatisticBotConfig, StatisticBotSettings } from "./statisticBotConfig";
+import { MonteClaudioConfig, MonteClaudioSettings } from "./monteClaudioConfig";
 
 export type DecisionInput = {
     /**
@@ -23,10 +23,10 @@ export type Decision = {
 };
 
 /**
- * StatisticBot's choice given its equity and the betting situation. See StatisticBotConfig
+ * MonteClaudio's choice given its equity and the betting situation. See MonteClaudioConfig
  * for what each setting does. Pure apart from `random`, so it can be tested.
  */
-export function decide(input: DecisionInput, settings: StatisticBotSettings = StatisticBotConfig, random: RandomSource = Math.random): Decision {
+export function decide(input: DecisionInput, settings: MonteClaudioSettings = MonteClaudioConfig, random: RandomSource = Math.random): Decision {
     const { equity, toCall, pot, opponents } = input;
     const fairShare = 1 / (opponents + 1);
     const noise = () => (random() * 2 - 1) * settings.thresholdNoise;

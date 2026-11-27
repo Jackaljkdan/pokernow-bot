@@ -12,6 +12,11 @@ export type DecisionInput = {
      */
     pot: number,
     opponents: number,
+    /**
+     * Preflop the big blind, afterwards 0. Calling just the blinds is not facing a bet:
+     * only what an opponent put in above the big blind says something about their hand.
+     */
+    blindToCall: number,
 };
 
 export type Decision = {
@@ -27,7 +32,7 @@ export type Decision = {
  * for what each setting does. Pure apart from `random`, so it can be tested.
  */
 export function decide(input: DecisionInput, settings: MonteClaudioSettings = MonteClaudioConfig, random: RandomSource = Math.random): Decision {
-    const { equity, toCall, pot, opponents } = input;
+    const { equity, toCall, pot, opponents, blindToCall } = input;
     const fairShare = 1 / (opponents + 1);
     const noise = () => (random() * 2 - 1) * settings.thresholdNoise;
     // a fraction of the way from the fair share to 100%
@@ -46,9 +51,11 @@ export function decide(input: DecisionInput, settings: MonteClaudioSettings = Mo
         return { action: { type: "check_or_fold" }, reason: `check: equity ${percent(equity)} < bet bar ${percent(betBar)}` };
     }
 
-    // a bet suggests a better than random hand: the bigger the bet, the less we trust our equity
-    const potBeforeBet = Math.max(pot - toCall, 1);
-    const adjustedEquity = equity ** (1 + settings.fearOfBigBets * toCall / potBeforeBet);
+    // a bet suggests a better than random hand: the bigger the bet, the less we trust our equity.
+    // The blinds are forced, so they are not part of it
+    const bet = Math.max(toCall - blindToCall, 0);
+    const potBeforeBet = Math.max(pot - bet, 1);
+    const adjustedEquity = equity ** (1 + settings.fearOfBigBets * bet / potBeforeBet);
     const potOdds = toCall / (pot + toCall);
     const callBar = potOdds + settings.callMargin + noise();
     const raiseBar = Math.max(bar(settings.raiseThreshold), callBar);

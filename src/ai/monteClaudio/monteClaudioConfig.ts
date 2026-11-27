@@ -14,12 +14,21 @@ export const MonteClaudioConfig = {
     equitySamples: 10000,
 
     /**
+     * Preflop, the equity is estimated against at most this many opponents, and the bars use the
+     * same count. Most players fold preflop, while the pot odds only count the chips already in:
+     * equity against everyone at the table made the bot fold almost every hand, AA included.
+     * In the 6 player simulator 1 won the most (+131 bb/100 against ifThenElse, against +69 with 2
+     * and +43 with 3) and folds about 1 preflop decision in 6 instead of 2 in 3.
+     */
+    preflopEquityOpponents: 1,
+
+    /**
      * How much a bet makes the bot doubt its hand: facing a bet, equity becomes
      * equity ^ (1 + fearOfBigBets * bet / pot before the bet).
      * 0 trusts the random-cards equity, higher folds more to big bets.
      * E.g. with 1, facing a pot sized bet, 50% equity counts as 25% and 90% as 81%.
-     * In the simulator 1 beat 0.6 heads-up (+42 +- 22 bb/100), 0 lost badly (-251 bb/100);
-     * against a bot that bluffs a lot, like ifThenElse, lower values win a bit more.
+     * 0 lost badly in the simulator (-251 bb/100 heads-up). From 0.4 to 1.2 the results are within
+     * the noise, heads-up and at 6 players; lower values fold less, which is more fun to play against.
      */
     fearOfBigBets: 0.9,
 

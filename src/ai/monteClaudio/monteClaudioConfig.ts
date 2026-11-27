@@ -30,7 +30,7 @@ export const MonteClaudioConfig = {
      * 0 lost badly in the simulator (-251 bb/100 heads-up). From 0.4 to 1.2 the results are within
      * the noise, heads-up and at 6 players; lower values fold less, which is more fun to play against.
      */
-    fearOfBigBets: 0.6,
+    fearOfBigBets: 0.7,
 
     /**
      * Extra equity required on top of the pot odds to call. Negative calls more loosely.

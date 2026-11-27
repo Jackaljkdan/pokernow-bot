@@ -73,7 +73,15 @@ npm run simulate
 ```
 
 All settings are in `src/simulator/simulatorConfig.ts`: who sits at the table, how many deals, blinds, seed...
-Besides the extension bots, there are simple yardstick bots (`alwaysCall`, `checkFold`, `random`).
+Besides the extension bots, there are simple yardstick bots (`alwaysCall`, `checkFold`, `random`)
+and three opponents that play like common kinds of human players (`src/simulator/styleBots.ts`):
+
+* `tag`: tight-aggressive, plays few hands and bets them hard, the standard solid player
+* `fish`: loose-passive, plays many hands and calls with any pair or draw, the typical casual player
+* `maniac`: loose-aggressive, raises and bluffs a lot, punishes bots that fold too much
+
+The default table mixes them with both extension bots. A bot should beat this table, not only the
+yardstick bots: almost any strategy beats those.
 
 Every hand starts from the same stacks, and in duplicate mode (on by default) each deal is replayed
 with the bots rotated through the seats, so every bot plays every set of cards and the luck mostly cancels out.

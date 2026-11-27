@@ -4,15 +4,20 @@
 export const SimulatorConfig = {
     /**
      * Who sits at the table, one entry per seat (2 to 10 seats).
-     * Extension bots: "ifThenElse", "monteClaudio". Simulator only: "alwaysCall", "checkFold", "random".
+     * Extension bots: "ifThenElse", "monteClaudio".
+     * Simulator only, playing like human players: "tag" (tight-aggressive, solid), "fish"
+     * (loose-passive, casual), "maniac" (loose-aggressive), see styleBots.ts.
+     * Simulator only, yardsticks any decent bot must beat: "alwaysCall", "checkFold", "random".
      * The same bot can take several seats, its results are then averaged.
+     * The default is a mixed 6 player table, like a home game; heads-up is e.g. ["monteClaudio", "tag"].
      */
-    seats: ["monteClaudio", "ifThenElse"],
+    seats: ["monteClaudio", "tag", "fish", "fish", "maniac", "ifThenElse"],
 
     /**
-     * How many different deals to play. With duplicate on, each deal is played once per seat.
+     * How many different deals to play. With duplicate on, each deal is played once per seat,
+     * so the default table plays 6000 hands (about 20 seconds).
      */
-    deals: 2000,
+    deals: 1000,
 
     /**
      * Replay every deal with the bots rotated through the seats, so each bot plays each set of

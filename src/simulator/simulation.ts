@@ -5,6 +5,7 @@ import { MonteClaudioConfig } from "../ai/monteClaudio/monteClaudioConfig";
 import { alwaysCallAction, checkFoldAction, randomAction } from "./baselineBots";
 import { BotFunction, playHand, SeatSetup } from "./engine";
 import { SimulatorConfig } from "./simulatorConfig";
+import { PlayerStyles, styleBot } from "./styleBots";
 
 export type SimulationConfig = typeof SimulatorConfig;
 
@@ -13,6 +14,9 @@ export const SimulatorBots: Record<string, BotFunction> = {
     alwaysCall: alwaysCallAction,
     checkFold: checkFoldAction,
     random: randomAction,
+    tag: styleBot(PlayerStyles.tag),
+    fish: styleBot(PlayerStyles.fish),
+    maniac: styleBot(PlayerStyles.maniac),
 };
 
 export type BotResult = {
